@@ -1,0 +1,14 @@
+# Java
+target/
+*.class
+*.log
+# Node
+node_modules/
+dist/
+# Secrets
+.env
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
