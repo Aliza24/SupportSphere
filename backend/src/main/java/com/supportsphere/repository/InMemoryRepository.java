@@ -2,10 +2,7 @@ package com.supportsphere.repository;
 
 import com.supportsphere.model.Identifiable;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class InMemoryRepository<T extends Identifiable> implements Repository<T> {
     private final Map<Long, T> store = new HashMap<>();
@@ -21,15 +18,15 @@ public class InMemoryRepository<T extends Identifiable> implements Repository<T>
      }
 
     @Override
-    public T findById(Long id)
+    public Optional<T> findById(Long id)
     {
-        return store.get(id);
+        return Optional.ofNullable(store.get(id));
     }
 
     @Override
     public List<T> findAll()
     {
-        return new ArrayList<>(store.values());
+        return List.copyOf(store.values());
     }
 
     @Override
